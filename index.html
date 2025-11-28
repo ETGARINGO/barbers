@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Barbershop Admin - Starter</title>
+<style>body{font-family:Arial,sans-serif;margin:40px} table{border-collapse:collapse;width:100%} td,th{border:1px solid #ddd;padding:8px}</style>
+</head>
+<body>
+<h1>Barbershop Admin - Starter</h1>
+<p>This is a static skeleton admin. Replace with React or your preferred admin framework.</p>
+<h2>Quick tools</h2>
+<ul>
+  <li><button onclick="fetch('/locations').then(r=>r.json()).then(d=>console.log(d))">Load Locations (console)</button></li>
+</ul>
+<h2>Manual booking form</h2>
+<form id="bform">
+  <label>User ID: <input name="user_id"></label><br>
+  <label>Barber ID: <input name="barber_id"></label><br>
+  <label>Service ID: <input name="service_id"></label><br>
+  <label>Location ID: <input name="location_id"></label><br>
+  <label>Start (ISO): <input name="scheduled_start" placeholder="2025-12-01T10:00:00+08:00"></label><br>
+  <button type="submit">Create Booking</button>
+</form>
+<pre id="out"></pre>
+<script>
+document.getElementById('bform').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target));
+  const res = await fetch('/bookings', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  const json = await res.json();
+  document.getElementById('out').innerText = JSON.stringify(json,null,2);
+});
+</script>
+</body>
+</html>
